@@ -21,7 +21,7 @@ class AppTheme {
       ),
       cardTheme: CardTheme(
         elevation: 0,
-        color: scheme.surfaceContainerHighest.withValues(alpha: 0.4),
+        color: scheme.surfaceContainerHighest.withOpacity(0.4),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       ),
       filledButtonTheme: FilledButtonThemeData(
