@@ -11,10 +11,10 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends build-essential libpq-dev curl \
     && rm -rf /var/lib/apt/lists/*
 
-COPY pyproject.toml ./
-RUN pip install --upgrade pip && pip install .
-
+# Copy the full source before installing: the project is packaged from `app/`,
+# so the package directory must exist at install time.
 COPY . .
+RUN pip install --upgrade pip && pip install .
 
 EXPOSE 8000
 
